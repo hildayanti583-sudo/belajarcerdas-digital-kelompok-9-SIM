@@ -3,8 +3,6 @@
    1. KONFIGURASI DAN STRUKTUR DATA
 ========================================= */
 
-const STORAGE_KEY = "belajarcerdas_sim_data";
-
 const schemas = {
   pelanggan: {
     label: "Pelanggan",
@@ -16,7 +14,6 @@ const schemas = {
       ["Segmen", "Segmen", "select", ["Reguler", "Premium", "VIP"]]
     ]
   },
-
   kursus: {
     label: "Kursus",
     fields: [
@@ -27,7 +24,6 @@ const schemas = {
       ["Pengajar_ID", "ID Pengajar", "text"]
     ]
   },
-
   pengajar: {
     label: "Pengajar",
     fields: [
@@ -37,7 +33,6 @@ const schemas = {
       ["Status", "Status", "select", ["Aktif", "Tidak Aktif"]]
     ]
   },
-
   promosi: {
     label: "Promosi",
     fields: [
@@ -50,7 +45,6 @@ const schemas = {
       ["Biaya_Promosi_Rp", "Biaya Promosi (Rp)", "number"]
     ]
   },
-
   langganan: {
     label: "Langganan",
     fields: [
@@ -63,7 +57,6 @@ const schemas = {
       ["Status_Langganan", "Status Langganan", "select", ["Aktif", "Selesai", "Dibatalkan"]]
     ]
   },
-
   pembayaran: {
     label: "Pembayaran",
     fields: [
@@ -74,7 +67,6 @@ const schemas = {
       ["Status_Pembayaran", "Status Pembayaran", "select", ["Lunas", "Menunggu", "Gagal"]]
     ]
   },
-
   aktivitas: {
     label: "Aktivitas",
     fields: [
@@ -86,7 +78,6 @@ const schemas = {
       ["Durasi_Menit", "Durasi (Menit)", "number"]
     ]
   },
-
   honor: {
     label: "Honor Pengajar",
     fields: [
@@ -98,7 +89,6 @@ const schemas = {
       ["Honor_Per_Pertemuan_Rp", "Honor per Pertemuan (Rp)", "number", true]
     ]
   },
-
   biaya: {
     label: "Biaya",
     fields: [
@@ -113,82 +103,41 @@ const schemas = {
   }
 };
 
-const demoData = {
-  pelanggan: [
-    {Pelanggan_ID:"PLG-001", Nama_Pelanggan:"Andi Pratama", Email:"andi@email.com", Kota:"Makassar", Segmen:"Reguler"},
-    {Pelanggan_ID:"PLG-002", Nama_Pelanggan:"Siti Rahma", Email:"siti@email.com", Kota:"Gowa", Segmen:"Premium"},
-    {Pelanggan_ID:"PLG-003", Nama_Pelanggan:"Muhammad Akbar", Email:"akbar@email.com", Kota:"Maros", Segmen:"Reguler"},
-    {Pelanggan_ID:"PLG-004", Nama_Pelanggan:"Nur Aisyah", Email:"aisyah@email.com", Kota:"Makassar", Segmen:"Premium"},
-    {Pelanggan_ID:"PLG-005", Nama_Pelanggan:"Dewi Lestari", Email:"dewi@email.com", Kota:"Parepare", Segmen:"Reguler"}
-  ],
+/* =========================================
+   2. PENYIMPANAN DATA SEMENTARA
+========================================= */
 
-  kursus: [
-    {Kursus_ID:"KRS-001", Nama_Kursus:"Analisis Data dengan R", Kategori:"Data Science", Harga_Normal_Rp:1500000, Pengajar_ID:"PNG-001"},
-    {Kursus_ID:"KRS-002", Nama_Kursus:"Dasar Python", Kategori:"Programming", Harga_Normal_Rp:1250000, Pengajar_ID:"PNG-003"},
-    {Kursus_ID:"KRS-003", Nama_Kursus:"Statistika Dasar", Kategori:"Statistika", Harga_Normal_Rp:1000000, Pengajar_ID:"PNG-001"},
-    {Kursus_ID:"KRS-004", Nama_Kursus:"Visualisasi Data", Kategori:"Data Science", Harga_Normal_Rp:1350000, Pengajar_ID:"PNG-002"},
-    {Kursus_ID:"KRS-005", Nama_Kursus:"Microsoft Excel", Kategori:"Produktivitas", Harga_Normal_Rp:850000, Pengajar_ID:"PNG-004"}
-  ],
+// Membuat seluruh tabel dalam kondisi kosong.
+function createEmptyData() {
+  return {
+    pelanggan: [],
+    kursus: [],
+    pengajar: [],
+    promosi: [],
+    langganan: [],
+    pembayaran: [],
+    aktivitas: [],
+    honor: [],
+    biaya: []
+  };
+}
 
-  pengajar: [
-    {Pengajar_ID:"PNG-001", Nama_Pengajar:"Rahmat Hidayat", Spesialisasi:"Statistika", Status:"Aktif"},
-    {Pengajar_ID:"PNG-002", Nama_Pengajar:"Nurul Fadillah", Spesialisasi:"Data Science", Status:"Aktif"},
-    {Pengajar_ID:"PNG-003", Nama_Pengajar:"Andi Wijaya", Spesialisasi:"Programming", Status:"Aktif"},
-    {Pengajar_ID:"PNG-004", Nama_Pengajar:"Maya Putri", Spesialisasi:"Microsoft Excel", Status:"Aktif"},
-    {Pengajar_ID:"PNG-005", Nama_Pengajar:"Fajar Ramadhan", Spesialisasi:"Visualisasi Data", Status:"Aktif"}
-  ],
+// Data hanya disimpan sementara di memori halaman.
+let dataStore = createEmptyData();
 
-  promosi: [],
-  langganan: [
-    {Langganan_ID:"LNG-001", Pelanggan_ID:"PLG-001", Kursus_ID:"KRS-001", Promosi_ID:"", Tanggal_Mulai:"2026-01-05", Tanggal_Selesai:"", Status_Langganan:"Aktif"},
-    {Langganan_ID:"LNG-002", Pelanggan_ID:"PLG-002", Kursus_ID:"KRS-002", Promosi_ID:"", Tanggal_Mulai:"2026-01-12", Tanggal_Selesai:"", Status_Langganan:"Aktif"},
-    {Langganan_ID:"LNG-003", Pelanggan_ID:"PLG-003", Kursus_ID:"KRS-003", Promosi_ID:"", Tanggal_Mulai:"2026-02-20", Tanggal_Selesai:"2026-04-20", Status_Langganan:"Selesai"},
-    {Langganan_ID:"LNG-004", Pelanggan_ID:"PLG-004", Kursus_ID:"KRS-004", Promosi_ID:"", Tanggal_Mulai:"2026-03-03", Tanggal_Selesai:"", Status_Langganan:"Aktif"},
-    {Langganan_ID:"LNG-005", Pelanggan_ID:"PLG-005", Kursus_ID:"KRS-005", Promosi_ID:"", Tanggal_Mulai:"2026-03-15", Tanggal_Selesai:"2026-05-15", Status_Langganan:"Selesai"}
-  ],
-
-  pembayaran: [
-    {Pembayaran_ID:"BYR-001", Langganan_ID:"LNG-001", Tanggal_Pembayaran:"2026-01-05", Jumlah_Rp:1350000, Status_Pembayaran:"Lunas"},
-    {Pembayaran_ID:"BYR-002", Langganan_ID:"LNG-002", Tanggal_Pembayaran:"2026-01-12", Jumlah_Rp:1250000, Status_Pembayaran:"Lunas"},
-    {Pembayaran_ID:"BYR-003", Langganan_ID:"LNG-003", Tanggal_Pembayaran:"2026-02-20", Jumlah_Rp:1000000, Status_Pembayaran:"Lunas"},
-    {Pembayaran_ID:"BYR-004", Langganan_ID:"LNG-004", Tanggal_Pembayaran:"2026-03-03", Jumlah_Rp:1215000, Status_Pembayaran:"Menunggu"},
-    {Pembayaran_ID:"BYR-005", Langganan_ID:"LNG-005", Tanggal_Pembayaran:"2026-03-15", Jumlah_Rp:850000, Status_Pembayaran:"Lunas"}
-  ],
-
-  aktivitas: [],
-  honor: [],
-  biaya: []
-};
-
-let dataStore = loadData();
 let currentTable = "pelanggan";
 let editingIndex = null;
 let charts = {};
 let notificationTimer = null;
 
 /* =========================================
-   2. FUNGSI DASAR
+   3. FUNGSI DASAR
 ========================================= */
 
-function loadData() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      Object.keys(schemas).forEach(key => {
-        if (!Array.isArray(parsed[key])) parsed[key] = [];
-      });
-      return parsed;
-    }
-  } catch (error) {
-    console.error("Gagal membaca penyimpanan:", error);
-  }
-
-  return JSON.parse(JSON.stringify(demoData));
-}
-
+// Tidak menyimpan data ke localStorage.
+// Data akan hilang ketika halaman dimuat ulang.
 function saveData() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(dataStore));
+  // Penyimpanan permanen dinonaktifkan.
 }
 
 function formatRupiah(value) {
@@ -201,7 +150,12 @@ function formatRupiah(value) {
 
 function numberValue(value) {
   if (typeof value === "number") return value;
-  const cleaned = String(value ?? "").replace(/[^\d,.-]/g, "").replace(/\./g, "").replace(",", ".");
+
+  const cleaned = String(value ?? "")
+    .replace(/[^\d,.-]/g, "")
+    .replace(/\./g, "")
+    .replace(",", ".");
+
   return Number(cleaned) || 0;
 }
 
@@ -215,20 +169,12 @@ function escapeHTML(value) {
   })[char]);
 }
 
-function formatDate(value) {
-  if (!value) return "-";
-  const date = parseDate(value);
-  if (!date) return escapeHTML(value);
-  return date.toLocaleDateString("id-ID", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric"
-  });
-}
-
 function parseDate(value) {
   if (!value) return null;
-  if (value instanceof Date && !isNaN(value)) return value;
+
+  if (value instanceof Date && !isNaN(value)) {
+    return value;
+  }
 
   if (typeof value === "number") {
     const date = new Date(Date.UTC(1899, 11, 30) + value * 86400000);
@@ -236,20 +182,42 @@ function parseDate(value) {
   }
 
   const text = String(value).trim();
+
   let match = text.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
 
   if (match) {
-    return new Date(Number(match[3]), Number(match[2]) - 1, Number(match[1]));
+    return new Date(
+      Number(match[3]),
+      Number(match[2]) - 1,
+      Number(match[1])
+    );
   }
 
   match = text.match(/^(\d{4})-(\d{2})-(\d{2})/);
 
   if (match) {
-    return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+    return new Date(
+      Number(match[1]),
+      Number(match[2]) - 1,
+      Number(match[3])
+    );
   }
 
   const date = new Date(text);
   return isNaN(date) ? null : date;
+}
+
+function formatDate(value) {
+  if (!value) return "-";
+
+  const date = parseDate(value);
+  if (!date) return escapeHTML(value);
+
+  return date.toLocaleDateString("id-ID", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric"
+  });
 }
 
 function dateInRange(value, start, end) {
@@ -264,7 +232,10 @@ function dateInRange(value, start, end) {
 }
 
 function sum(values) {
-  return values.reduce((total, value) => total + (Number(value) || 0), 0);
+  return values.reduce(
+    (total, value) => total + (Number(value) || 0),
+    0
+  );
 }
 
 function getPrimaryKey(table) {
@@ -279,13 +250,14 @@ function notify(message) {
   box.classList.remove("hidden");
 
   clearTimeout(notificationTimer);
+
   notificationTimer = setTimeout(() => {
     box.classList.add("hidden");
   }, 3000);
 }
 
 /* =========================================
-   3. LOGIN DAN NAVIGASI
+   4. LOGIN DAN NAVIGASI
 ========================================= */
 
 const loginPage = document.getElementById("loginPage");
@@ -335,9 +307,13 @@ function showPage(page) {
     reports: "Laporan & Visualisasi"
   };
 
-  document.getElementById("breadcrumbCurrent").textContent = labels[page] || "Dashboard";
+  document.getElementById("breadcrumbCurrent").textContent =
+    labels[page] || "Dashboard";
 
-  if (page === "data") renderTable();
+  if (page === "data") {
+    renderTable();
+  }
+
   if (page === "dashboard" || page === "reports") {
     refreshDashboard();
     drawCharts();
@@ -345,26 +321,31 @@ function showPage(page) {
 }
 
 document.querySelectorAll(".nav-link").forEach(button => {
-  button.addEventListener("click", () => showPage(button.dataset.page));
+  button.addEventListener("click", () => {
+    showPage(button.dataset.page);
+  });
 });
 
 /* =========================================
-   4. MANAJEMEN TABEL
+   5. MANAJEMEN TABEL
 ========================================= */
 
 function displayValue(table, field, value) {
-  if (value === null || value === undefined || value === "") return "-";
+  if (value === null || value === undefined || value === "") {
+    return "-";
+  }
 
   if (field.toLowerCase().includes("tanggal")) {
     return formatDate(value);
   }
 
-  if (field.endsWith("_Rp") || field.includes("Honor_Per_Pertemuan")) {
-    return formatRupiah(value);
-  }
-
-  if (field === "Harga_Normal_Rp" || field === "Jumlah_Rp" ||
-      field === "Biaya_Promosi_Rp") {
+  if (
+    field.endsWith("_Rp") ||
+    field.includes("Honor_Per_Pertemuan") ||
+    field === "Harga_Normal_Rp" ||
+    field === "Jumlah_Rp" ||
+    field === "Biaya_Promosi_Rp"
+  ) {
     return formatRupiah(value);
   }
 
@@ -376,22 +357,26 @@ function renderTable(tableKey = currentTable, searchTerm = "") {
 
   const schema = schemas[tableKey];
   const rows = dataStore[tableKey] || [];
+
   const head = document.getElementById("tableHead");
   const body = document.getElementById("tableBody");
 
   if (!schema) return;
 
-  document.getElementById("currentTableLabel").textContent = "Data " + schema.label;
+  document.getElementById("currentTableLabel").textContent =
+    "Data " + schema.label;
 
   head.innerHTML = `
     <tr>
-      ${schema.fields.map(field => `<th>${escapeHTML(field[1])}</th>`).join("")}
+      ${schema.fields.map(field =>
+        `<th>${escapeHTML(field[1])}</th>`
+      ).join("")}
       <th>Aksi</th>
     </tr>
   `;
 
   const filtered = rows
-    .map((row, index) => ({row, index}))
+    .map((row, index) => ({ row, index }))
     .filter(item => {
       const text = Object.values(item.row).join(" ").toLowerCase();
       return text.includes(searchTerm.toLowerCase());
@@ -400,7 +385,8 @@ function renderTable(tableKey = currentTable, searchTerm = "") {
   if (filtered.length === 0) {
     body.innerHTML = `
       <tr>
-        <td colspan="${schema.fields.length + 1}" style="text-align:center;padding:30px">
+        <td colspan="${schema.fields.length + 1}"
+            style="text-align:center;padding:30px">
           Tidak ada data yang ditemukan.
         </td>
       </tr>
@@ -409,11 +395,20 @@ function renderTable(tableKey = currentTable, searchTerm = "") {
     body.innerHTML = filtered.map(item => `
       <tr>
         ${schema.fields.map(field => `
-          <td>${displayValue(tableKey, field[0], item.row[field[0]])}</td>
+          <td>${displayValue(
+            tableKey,
+            field[0],
+            item.row[field[0]]
+          )}</td>
         `).join("")}
         <td>
-          <button class="table-action" data-action="edit" data-index="${item.index}">Edit</button>
-          <button class="table-action delete" data-action="delete" data-index="${item.index}">Hapus</button>
+          <button class="table-action"
+            data-action="edit"
+            data-index="${item.index}">Edit</button>
+
+          <button class="table-action delete"
+            data-action="delete"
+            data-index="${item.index}">Hapus</button>
         </td>
       </tr>
     `).join("");
@@ -457,7 +452,7 @@ document.getElementById("tableBody").addEventListener("click", event => {
 });
 
 /* =========================================
-   5. TAMBAH, EDIT, DAN HAPUS DATA
+   6. TAMBAH, EDIT, DAN HAPUS DATA
 ========================================= */
 
 const dataModal = document.getElementById("dataModal");
@@ -471,23 +466,31 @@ function openDataModal(table, index = null) {
   const existing = index !== null ? dataStore[table][index] : {};
 
   document.getElementById("modalTitle").textContent =
-    index === null ? "Tambah Data " + schema.label : "Edit Data " + schema.label;
+    index === null
+      ? "Tambah Data " + schema.label
+      : "Edit Data " + schema.label;
 
   document.getElementById("modalDescription").textContent =
-    index === null ? "Masukkan informasi baru." : "Perbarui informasi data.";
+    index === null
+      ? "Masukkan informasi baru."
+      : "Perbarui informasi data.";
 
   const formFields = document.getElementById("formFields");
 
   formFields.innerHTML = schema.fields.map(field => {
     const [key, label, type, requiredOrOptions] = field;
+
     const required = requiredOrOptions === true;
-    const options = Array.isArray(requiredOrOptions) ? requiredOrOptions : [];
+    const options = Array.isArray(requiredOrOptions)
+      ? requiredOrOptions
+      : [];
 
     let control = "";
 
     if (type === "select") {
       control = `
-        <select id="field_${key}" name="${key}" ${required ? "required" : ""}>
+        <select id="field_${key}" name="${key}"
+          ${required ? "required" : ""}>
           <option value="">Pilih ${escapeHTML(label)}</option>
           ${options.map(option => `
             <option value="${escapeHTML(option)}"
@@ -513,7 +516,9 @@ function openDataModal(table, index = null) {
 
     return `
       <div class="field">
-        <label for="field_${key}">${escapeHTML(label)}${required ? " *" : ""}</label>
+        <label for="field_${key}">
+          ${escapeHTML(label)}${required ? " *" : ""}
+        </label>
         ${control}
       </div>
     `;
@@ -549,6 +554,7 @@ dataForm.addEventListener("submit", event => {
   schema.fields.forEach(field => {
     const key = field[0];
     const type = field[2];
+
     let value = formData.get(key);
 
     if (type === "number") {
@@ -573,7 +579,9 @@ dataForm.addEventListener("submit", event => {
     return;
   }
 
-  if (editingIndex === null) {
+  const isEditing = editingIndex !== null;
+
+  if (!isEditing) {
     dataStore[currentTable].push(record);
   } else {
     dataStore[currentTable][editingIndex] = record;
@@ -584,27 +592,34 @@ dataForm.addEventListener("submit", event => {
   renderTable();
   refreshAll();
 
-  notify(editingIndex === null ? "Data berhasil ditambahkan." : "Data berhasil diperbarui.");
+  notify(
+    isEditing
+      ? "Data berhasil diperbarui."
+      : "Data berhasil ditambahkan."
+  );
 });
 
 function deleteData(table, index) {
   const record = dataStore[table][index];
   const primaryKey = getPrimaryKey(table);
 
-  if (!confirm(`Apakah Anda yakin ingin menghapus data ${record[primaryKey]}?`)) {
+  if (!confirm(
+    `Apakah Anda yakin ingin menghapus data ${record[primaryKey]}?`
+  )) {
     return;
   }
 
   dataStore[table].splice(index, 1);
+
   saveData();
   renderTable();
   refreshAll();
+
   notify("Data berhasil dihapus.");
 }
 
-
 /* =========================================
-   6. IMPORT EXCEL DAN CSV
+   7. IMPORT EXCEL DAN CSV
 ========================================= */
 
 document.getElementById("importBtn").addEventListener("click", () => {
@@ -622,24 +637,27 @@ document.getElementById("fileInput").addEventListener("change", async event => {
     if (extension === "csv") {
       rows = parseCSV(await file.text());
       rows = normalizeImportedRows(currentTable, rows);
+
     } else if (["xlsx", "xls"].includes(extension)) {
       if (typeof XLSX === "undefined") {
-        throw new Error("Library Excel belum tersedia. Periksa koneksi internet.");
+        throw new Error(
+          "Library Excel belum tersedia. Periksa koneksi internet."
+        );
       }
 
       const buffer = await file.arrayBuffer();
+
       const workbook = XLSX.read(buffer, {
         type: "array",
         cellDates: true
       });
 
-      let bestSheet = "";
       let bestRows = [];
       let bestScore = 0;
 
-      // Memeriksa seluruh sheet, bukan hanya sheet pertama.
       workbook.SheetNames.forEach(sheetName => {
         const sheet = workbook.Sheets[sheetName];
+
         const sourceRows = XLSX.utils.sheet_to_json(sheet, {
           defval: "",
           raw: false
@@ -658,7 +676,6 @@ document.getElementById("fileInput").addEventListener("change", async event => {
 
         if (score > bestScore) {
           bestScore = score;
-          bestSheet = sheetName;
           bestRows = normalized;
         }
       });
@@ -671,14 +688,13 @@ document.getElementById("fileInput").addEventListener("change", async event => {
       }
 
       rows = bestRows;
-      console.log("Sheet yang dibaca:", bestSheet);
+
     } else {
       throw new Error("Gunakan file Excel atau CSV.");
     }
 
     const primaryKey = getPrimaryKey(currentTable);
 
-    // Pastikan setiap baris memiliki ID.
     const existingIds = new Set(
       dataStore[currentTable].map(row =>
         String(row[primaryKey] || "").trim().toLowerCase()
@@ -718,6 +734,7 @@ document.getElementById("fileInput").addEventListener("change", async event => {
     if (!approved) return;
 
     dataStore[currentTable].push(...valid);
+
     saveData();
     renderTable();
     refreshAll();
@@ -727,11 +744,11 @@ document.getElementById("fileInput").addEventListener("change", async event => {
   } catch (error) {
     console.error("Import error:", error);
     alert("Import gagal: " + error.message);
+
   } finally {
     event.target.value = "";
   }
 });
-
 
 function parseCSV(text) {
   const lines = [];
@@ -746,24 +763,36 @@ function parseCSV(text) {
     if (char === '"' && quoted && next === '"') {
       cell += '"';
       i++;
+
     } else if (char === '"') {
       quoted = !quoted;
+
     } else if (char === "," && !quoted) {
       row.push(cell);
       cell = "";
+
     } else if ((char === "\n" || char === "\r") && !quoted) {
       if (char === "\r" && next === "\n") i++;
+
       row.push(cell);
-      if (row.some(value => value.trim() !== "")) lines.push(row);
+
+      if (row.some(value => value.trim() !== "")) {
+        lines.push(row);
+      }
+
       row = [];
       cell = "";
+
     } else {
       cell += char;
     }
   }
 
   row.push(cell);
-  if (row.some(value => value.trim() !== "")) lines.push(row);
+
+  if (row.some(value => value.trim() !== "")) {
+    lines.push(row);
+  }
 
   if (!lines.length) return [];
 
@@ -773,20 +802,20 @@ function parseCSV(text) {
 
   return lines.map(values => {
     const record = {};
+
     headers.forEach((header, index) => {
       record[header] = values[index] ?? "";
     });
+
     return record;
   });
 }
-
 
 function normalizeHeader(value) {
   return String(value ?? "")
     .toLowerCase()
     .replace(/[^a-z0-9]/g, "");
 }
-
 
 function normalizeImportedRows(table, rows) {
   const fields = schemas[table].fields;
@@ -866,6 +895,7 @@ function normalizeImportedRows(table, rows) {
 
       if (field[2] === "number") {
         value = numberValue(value);
+
       } else if (field[2] === "date") {
         const parsed = parseDate(value);
 
@@ -878,6 +908,7 @@ function normalizeImportedRows(table, rows) {
         } else {
           value = String(value ?? "").trim();
         }
+
       } else {
         value = String(value ?? "").trim();
       }
@@ -889,32 +920,43 @@ function normalizeImportedRows(table, rows) {
   }).filter(row => Object.keys(row).length > 0);
 }
 
-
 /* =========================================
-   7. PERHITUNGAN KEUANGAN
+   8. PERHITUNGAN KEUANGAN
 ========================================= */
 
 function calculateFinance(start = "", end = "") {
+  const inPeriod = (date) => {
+    if (!start && !end) return true;
+    return dateInRange(date, start, end);
+  };
+
   const payments = dataStore.pembayaran.filter(row =>
     row.Status_Pembayaran === "Lunas" &&
-    (!start && !end || dateInRange(row.Tanggal_Pembayaran, start, end))
+    inPeriod(row.Tanggal_Pembayaran)
   );
 
   const expenses = dataStore.biaya.filter(row =>
-    (!start && !end || dateInRange(row.Tanggal, start, end))
+    inPeriod(row.Tanggal)
   );
 
   const honors = dataStore.honor.filter(row =>
-    (!start && !end || dateInRange(row.Tanggal, start, end))
+    inPeriod(row.Tanggal)
   );
 
-  const revenue = sum(payments.map(row => numberValue(row.Jumlah_Rp)));
-  const operationalCost = sum(expenses.map(row => numberValue(row.Jumlah_Rp)));
+  const revenue = sum(
+    payments.map(row => numberValue(row.Jumlah_Rp))
+  );
 
-  const honorCost = sum(honors.map(row =>
-    numberValue(row.Jumlah_Pertemuan) *
-    numberValue(row.Honor_Per_Pertemuan_Rp)
-  ));
+  const operationalCost = sum(
+    expenses.map(row => numberValue(row.Jumlah_Rp))
+  );
+
+  const honorCost = sum(
+    honors.map(row =>
+      numberValue(row.Jumlah_Pertemuan) *
+      numberValue(row.Honor_Per_Pertemuan_Rp)
+    )
+  );
 
   const totalCost = operationalCost + honorCost;
 
@@ -928,7 +970,7 @@ function calculateFinance(start = "", end = "") {
 }
 
 /* =========================================
-   8. DASHBOARD
+   9. DASHBOARD DAN LAPORAN
 ========================================= */
 
 function refreshDashboard() {
@@ -958,12 +1000,27 @@ function refreshDashboard() {
   document.getElementById("reportCost").textContent =
     formatRupiah(finance.totalCost);
 
+  const hasFinanceData =
+    dataStore.pembayaran.some(row => row.Status_Pembayaran === "Lunas") ||
+    dataStore.biaya.length > 0 ||
+    dataStore.honor.length > 0;
+
   document.getElementById("reportNet").innerHTML = `
     <span>ⓘ</span>
     <p>
-      Hasil selisih pendapatan dan biaya:
-      <strong>${formatRupiah(finance.net)}</strong>.
-      ${finance.net >= 0 ? "Nilai menunjukkan surplus." : "Nilai menunjukkan defisit."}
+      ${
+        hasFinanceData
+          ? `Hasil selisih pendapatan dan biaya:
+             <strong>${formatRupiah(finance.net)}</strong>.
+             ${
+               finance.net > 0
+                 ? "Nilai menunjukkan surplus."
+                 : finance.net < 0
+                 ? "Nilai menunjukkan defisit."
+                 : "Pendapatan dan biaya berada dalam nilai yang sama."
+             }`
+          : "Belum ada data keuangan yang dapat ditampilkan. Hasil sementara: Rp0."
+      }
     </p>
   `;
 
@@ -977,13 +1034,22 @@ function refreshDashboard() {
 
 function refreshAll() {
   refreshDashboard();
-  if (document.getElementById("page-reports").classList.contains("hidden") === false) {
+
+  if (
+    !document.getElementById("page-reports").classList.contains("hidden")
+  ) {
+    drawCharts();
+  }
+
+  if (
+    !document.getElementById("page-dashboard").classList.contains("hidden")
+  ) {
     drawCharts();
   }
 }
 
 /* =========================================
-   9. PENGOLAHAN DATA
+   10. PENGOLAHAN DATA
 ========================================= */
 
 document.getElementById("runAnalysis").addEventListener("click", () => {
@@ -992,20 +1058,31 @@ document.getElementById("runAnalysis").addEventListener("click", () => {
   const type = document.getElementById("analysisType").value;
 
   if (start && end && start > end) {
-    showAnalysisMessage("Periode awal tidak boleh melebihi periode akhir.", "error");
+    showAnalysisMessage(
+      "Periode awal tidak boleh melebihi periode akhir.",
+      "error"
+    );
     return;
   }
 
   if (!start || !end) {
-    showAnalysisMessage("Silakan pilih periode awal dan akhir terlebih dahulu.", "error");
+    showAnalysisMessage(
+      "Silakan pilih periode awal dan akhir terlebih dahulu.",
+      "error"
+    );
     return;
   }
 
   const finance = calculateFinance(start, end);
 
-  document.getElementById("resultRevenue").textContent = formatRupiah(finance.revenue);
-  document.getElementById("resultCost").textContent = formatRupiah(finance.totalCost);
-  document.getElementById("resultNet").textContent = formatRupiah(finance.net);
+  document.getElementById("resultRevenue").textContent =
+    formatRupiah(finance.revenue);
+
+  document.getElementById("resultCost").textContent =
+    formatRupiah(finance.totalCost);
+
+  document.getElementById("resultNet").textContent =
+    formatRupiah(finance.net);
 
   let details = "";
 
@@ -1020,9 +1097,13 @@ document.getElementById("runAnalysis").addEventListener("click", () => {
         <li>Selisih pendapatan dan biaya: ${formatRupiah(finance.net)}</li>
       </ul>
       <p>
-        Berdasarkan data pada periode tersebut, perusahaan mengalami
-        ${finance.net >= 0 ? "surplus" : "defisit"} sebesar
-        <strong>${formatRupiah(Math.abs(finance.net))}</strong>.
+        ${
+          finance.revenue === 0 && finance.totalCost === 0
+            ? "Belum terdapat data keuangan pada periode yang dipilih."
+            : `Berdasarkan data pada periode tersebut, perusahaan mengalami
+               ${finance.net >= 0 ? "surplus" : "defisit"} sebesar
+               <strong>${formatRupiah(Math.abs(finance.net))}</strong>.`
+        }
       </p>
     `;
   }
@@ -1032,11 +1113,17 @@ document.getElementById("runAnalysis").addEventListener("click", () => {
       dateInRange(row.Tanggal_Mulai, start, end)
     );
 
-    const customerIds = new Set(subscriptions.map(row => row.Pelanggan_ID));
+    const customerIds = new Set(
+      subscriptions.map(row => row.Pelanggan_ID)
+    );
+
     const segments = {};
 
     customerIds.forEach(id => {
-      const customer = dataStore.pelanggan.find(row => row.Pelanggan_ID === id);
+      const customer = dataStore.pelanggan.find(
+        row => row.Pelanggan_ID === id
+      );
+
       const segment = customer?.Segmen || "Tidak diketahui";
       segments[segment] = (segments[segment] || 0) + 1;
     });
@@ -1046,7 +1133,13 @@ document.getElementById("runAnalysis").addEventListener("click", () => {
       <ul>
         <li>Jumlah langganan baru pada periode: ${subscriptions.length}</li>
         <li>Jumlah pelanggan unik yang berlangganan: ${customerIds.size}</li>
-        <li>Distribusi segmen: ${Object.entries(segments).map(([key, value]) => `${escapeHTML(key)} (${value})`).join(", ") || "Belum tersedia"}</li>
+        <li>Distribusi segmen:
+          ${
+            Object.entries(segments)
+              .map(([key, value]) => `${escapeHTML(key)} (${value})`)
+              .join(", ") || "Belum tersedia"
+          }
+        </li>
       </ul>
     `;
   }
@@ -1059,20 +1152,36 @@ document.getElementById("runAnalysis").addEventListener("click", () => {
     const counts = {};
 
     subscriptions.forEach(row => {
-      const course = dataStore.kursus.find(item => item.Kursus_ID === row.Kursus_ID);
-      const name = course?.Nama_Kursus || row.Kursus_ID || "Tidak diketahui";
+      const course = dataStore.kursus.find(
+        item => item.Kursus_ID === row.Kursus_ID
+      );
+
+      const name = course?.Nama_Kursus ||
+        row.Kursus_ID ||
+        "Tidak diketahui";
+
       counts[name] = (counts[name] || 0) + 1;
     });
 
-    const ranking = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+    const ranking = Object.entries(counts)
+      .sort((a, b) => b[1] - a[1]);
 
     details = `
       <p><strong>Analisis Kursus</strong></p>
       <ul>
         <li>Total langganan baru: ${subscriptions.length}</li>
         <li>Jumlah kursus yang diminati: ${ranking.length}</li>
-        ${ranking.map(([name, count]) => `<li>${escapeHTML(name)}: ${count} langganan</li>`).join("")}
+        ${
+          ranking.map(([name, count]) =>
+            `<li>${escapeHTML(name)}: ${count} langganan</li>`
+          ).join("")
+        }
       </ul>
+      ${
+        ranking.length === 0
+          ? "<p>Belum terdapat data langganan pada periode yang dipilih.</p>"
+          : ""
+      }
     `;
   }
 
@@ -1084,7 +1193,10 @@ document.getElementById("runAnalysis").addEventListener("click", () => {
     const promotionCounts = {};
 
     subscriptions.forEach(row => {
-      const promotion = dataStore.promosi.find(item => item.Promosi_ID === row.Promosi_ID);
+      const promotion = dataStore.promosi.find(
+        item => item.Promosi_ID === row.Promosi_ID
+      );
+
       const name = promotion?.Nama_Promosi || row.Promosi_ID;
       promotionCounts[name] = (promotionCounts[name] || 0) + 1;
     });
@@ -1093,20 +1205,35 @@ document.getElementById("runAnalysis").addEventListener("click", () => {
       <p><strong>Analisis Promosi</strong></p>
       <ul>
         <li>Langganan yang mencantumkan promosi: ${subscriptions.length}</li>
-        ${Object.entries(promotionCounts).map(([name, count]) =>
-          `<li>${escapeHTML(name)}: ${count} langganan</li>`
-        ).join("")}
+        ${
+          Object.entries(promotionCounts).map(([name, count]) =>
+            `<li>${escapeHTML(name)}: ${count} langganan</li>`
+          ).join("")
+        }
       </ul>
-      <p>Hasil ini menggambarkan jumlah langganan yang tercatat menggunakan promosi, bukan bukti bahwa promosi menyebabkan peningkatan penjualan.</p>
+      ${
+        subscriptions.length === 0
+          ? "<p>Belum terdapat data penggunaan promosi pada periode yang dipilih.</p>"
+          : ""
+      }
+      <p>
+        Hasil ini menggambarkan jumlah langganan yang tercatat menggunakan
+        promosi, bukan bukti bahwa promosi menyebabkan peningkatan penjualan.
+      </p>
     `;
   }
 
   document.getElementById("analysisDetails").innerHTML = details;
-  showAnalysisMessage("Pengolahan data berhasil dijalankan.", "success");
+
+  showAnalysisMessage(
+    "Pengolahan data berhasil dijalankan.",
+    "success"
+  );
 });
 
 function showAnalysisMessage(message, type) {
   const box = document.getElementById("analysisMessage");
+
   box.innerHTML = `
     <span>${type === "error" ? "⚠" : "✓"}</span>
     <p>${escapeHTML(message)}</p>
@@ -1124,20 +1251,28 @@ function showAnalysisMessage(message, type) {
 }
 
 /* =========================================
-   10. GRAFIK DAN VISUALISASI
+   11. GRAFIK DAN VISUALISASI
 ========================================= */
 
-function monthlyTotals(table, dateField, amountFunction, start, end) {
-  const labels = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+function monthlyTotals(table, dateField, amountFunction, start = "", end = "") {
+  const labels = [
+    "Jan", "Feb", "Mar", "Apr", "Mei", "Jun",
+    "Jul", "Agu", "Sep", "Okt", "Nov", "Des"
+  ];
+
   const values = Array(12).fill(0);
 
   dataStore[table].forEach(row => {
     const date = parseDate(row[dateField]);
-    if (!date || !dateInRange(row[dateField], start, end)) return;
+
+    if (!date || !dateInRange(row[dateField], start, end)) {
+      return;
+    }
+
     values[date.getMonth()] += amountFunction(row);
   });
 
-  return {labels, values};
+  return { labels, values };
 }
 
 function drawCharts() {
@@ -1150,7 +1285,9 @@ function drawCharts() {
   const monthlyRevenue = monthlyTotals(
     "pembayaran",
     "Tanggal_Pembayaran",
-    row => row.Status_Pembayaran === "Lunas" ? numberValue(row.Jumlah_Rp) : 0
+    row => row.Status_Pembayaran === "Lunas"
+      ? numberValue(row.Jumlah_Rp)
+      : 0
   );
 
   const monthlyCost = monthlyTotals(
@@ -1162,10 +1299,14 @@ function drawCharts() {
   const monthlyHonor = monthlyTotals(
     "honor",
     "Tanggal",
-    row => numberValue(row.Jumlah_Pertemuan) * numberValue(row.Honor_Per_Pertemuan_Rp)
+    row =>
+      numberValue(row.Jumlah_Pertemuan) *
+      numberValue(row.Honor_Per_Pertemuan_Rp)
   );
 
-  const costValues = monthlyCost.values.map((value, index) => value + monthlyHonor.values[index]);
+  const costValues = monthlyCost.values.map((value, index) =>
+    value + monthlyHonor.values[index]
+  );
 
   const months = monthlyRevenue.labels;
 
@@ -1173,11 +1314,11 @@ function drawCharts() {
     responsive: true,
     maintainAspectRatio: false,
     plugins: {
-      legend: {position: "bottom"}
+      legend: { position: "bottom" }
     },
     scales: {
-      y: {beginAtZero: true},
-      x: {grid: {display: false}}
+      y: { beginAtZero: true },
+      x: { grid: { display: false } }
     }
   };
 
@@ -1194,12 +1335,14 @@ function drawCharts() {
           borderColor: "#2563eb",
           backgroundColor: "rgba(37,99,235,.10)",
           fill: true,
-          tension: .35
+          tension: 0.35
         }]
       },
       options: {
         ...commonOptions,
-        plugins: {legend: {display: false}}
+        plugins: {
+          legend: { display: false }
+        }
       }
     });
   }
@@ -1236,8 +1379,14 @@ function drawCharts() {
     const counts = {};
 
     dataStore.langganan.forEach(row => {
-      const course = dataStore.kursus.find(item => item.Kursus_ID === row.Kursus_ID);
-      const name = course?.Nama_Kursus || row.Kursus_ID || "Tidak diketahui";
+      const course = dataStore.kursus.find(
+        item => item.Kursus_ID === row.Kursus_ID
+      );
+
+      const name = course?.Nama_Kursus ||
+        row.Kursus_ID ||
+        "Tidak diketahui";
+
       counts[name] = (counts[name] || 0) + 1;
     });
 
@@ -1246,9 +1395,13 @@ function drawCharts() {
     charts.course = new Chart(courseCanvas, {
       type: "doughnut",
       data: {
-        labels: entries.map(item => item[0]),
+        labels: entries.length
+          ? entries.map(item => item[0])
+          : ["Belum ada data"],
         datasets: [{
-          data: entries.map(item => item[1]),
+          data: entries.length
+            ? entries.map(item => item[1])
+            : [0],
           backgroundColor: [
             "#2563eb", "#8b72df", "#2eaf83", "#f0ad55",
             "#e16b83", "#38a6b9", "#64748b", "#c084fc"
@@ -1259,14 +1412,18 @@ function drawCharts() {
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        plugins: {legend: {position: "bottom"}}
+        plugins: {
+          legend: {
+            position: "bottom"
+          }
+        }
       }
     });
   }
 }
 
 /* =========================================
-   11. CETAK LAPORAN
+   12. CETAK LAPORAN
 ========================================= */
 
 document.getElementById("printReport").addEventListener("click", () => {
@@ -1274,16 +1431,24 @@ document.getElementById("printReport").addEventListener("click", () => {
 });
 
 /* =========================================
-   12. INISIALISASI APLIKASI
+   13. INISIALISASI APLIKASI
 ========================================= */
 
 function initializeApp() {
-  saveData();
+  // Setiap halaman dimuat, seluruh data kembali kosong.
+  dataStore = createEmptyData();
+
   renderTable("pelanggan");
 
   const today = new Date();
   const end = today.toISOString().slice(0, 10);
-  const startDate = new Date(today.getFullYear(), today.getMonth(), 1);
+
+  const startDate = new Date(
+    today.getFullYear(),
+    today.getMonth(),
+    1
+  );
+
   const start = [
     startDate.getFullYear(),
     String(startDate.getMonth() + 1).padStart(2, "0"),
